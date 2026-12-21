@@ -26,6 +26,7 @@ const hidden = (events) =>
 const matrix = require("./fixtures/matrix.json").map((row) => ({
   ...row,
   status: audit(row.events)[0].status,
+  partial: audit(row.events)[0].status === "Confirmed" && row.events.some(e => !e.receipt),
   visible: audit(hidden(row.events))[0].status,
 }));
 const outcomes = check(orders.orders, orders.payments);
@@ -50,7 +51,7 @@ const metrics = [
 });
 function render(mode, replacements) {
   const read = (file) => fs.readFileSync(__dirname + "/src/" + file, "utf8");
-  const values = { ...replacements, UI: read(mode + "-ui.js") };
+  const values = { ...replacements, STYLE: read("workspace.css"), UI: read(mode + "-ui.js") };
   return read(mode + ".html").replace(/@([A-Z]+)@/g, (_, key) => {
     if (!(key in values)) throw Error("Missing " + key);
     const value = values[key];
@@ -60,8 +61,18 @@ function render(mode, replacements) {
   });
 }
 function pages() {
+  const pay = render("payment", {
+    CORE: fs.readFileSync(__dirname+"/src/core.cjs","utf8"), DATA: orders, METRICS: metrics
+  });
+  const payView = pay.slice(pay.indexOf("<style>"),pay.indexOf("<script>"))
+    .replace(/<header>.*?<\/header>/s,"").replace(/<a href="index.html".*?<\/a>/,"")
+    + "<style>main{padding:0;max-width:none} .primary{background:#244de2;border-color:#244de2} .link,.tabs .active{color:#244de2} .tabs .active{border-color:#244de2} .tabs{flex-wrap:wrap} .grid>*{min-width:0} .stats button{min-width:0} h1{font-size:26px} button{cursor:pointer} [hidden]{display:none!important}</style>";
+  const payLogic=pay.split("<script>")[1].split("</script>")[0].replaceAll("document.getElementById","host.getElementById").replace(/document\s*\.querySelectorAll/g,"host.querySelectorAll");
   return {
     "index.html": render("agent", {
+      INBOX: fs.readFileSync(__dirname+"/src/inbox.css","utf8"),
+      PILOTS: [require("./examples/booking.json")],
+      PAYVIEW: payView, PAYLOGIC: payLogic,
       CODE: fs.readFileSync(__dirname + "/src/agent.cjs", "utf8"),
       DATA: { events, matrix },
     }),

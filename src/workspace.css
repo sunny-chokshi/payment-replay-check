@@ -1,0 +1,39 @@
+:root{--ink:#1b1a21;--muted:#666471;--rule:#dfdee4;--accent:#5039c6;--mono:ui-monospace,Menlo,monospace}
+body{background:#f8f8fa;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+nav,main{max-width:1330px;padding-inline:4vw}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--rule)}
+nav{height:62px;letter-spacing:-.5px;gap:10px}nav svg{width:30px;color:var(--accent)}
+nav small,.eyebrow,th,.hero .eyebrow,.stamp{font:600 11px/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+nav small:before{content:"";display:inline-block;background:#138053;width:7px;height:7px;border-radius:100%;margin-right:8px}
+h1{font-size:28px;font-weight:640;letter-spacing:-1px}h2{font-weight:600}p,small{color:var(--muted)}
+button,input,select{border:1px solid #d8d7df;border-radius:6px;padding:8px 12px;font-weight:500}
+button:hover,tr[data-i]:hover,.tabs button:hover{background:#f1efff}
+:focus-visible{outline:3px solid #896de7;outline-offset:2px}
+.primary{background:var(--ink);border-color:var(--ink)}.primary:hover{background:#393744}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;border-color:var(--rule);margin:18px 0 22px}
+.tabs button,.tabs a{font-size:14px;color:#565464;padding:10px 12px;margin:0;border-bottom-width:2px}
+.tabs .active,.tabs a,.link,#list tr.chosen td:first-child{color:var(--accent);border-color:var(--accent)}
+.tabs a{margin-left:auto}
+.card,dialog,.hero{border:1px solid var(--rule);border-radius:9px;background:white;box-shadow:0 2px 3px #27213005;color:var(--ink)}
+.hero{padding:0;overflow:hidden}.hero p{color:var(--muted);max-width:410px}.hero .eyebrow{color:var(--accent);margin:0 0 15px}
+.instrument{display:grid;grid-template-columns: .88fr 1.12fr}
+.copy{padding:28px}.copy h2{font:normal clamp(27px,2.45vw,37px)/1.15 Georgia,serif;letter-spacing:-1.1px;margin:0 0 12px}
+.trace{display:grid;align-content:center;padding:12px 5%;background:radial-gradient(#dad6ed .8px,transparent .9px) 0 0/14px 14px,#f6f5fc;border-left:1px solid var(--rule)}
+.trace svg{width:100%;max-height:192px}.trace text{font:14px var(--mono);fill:#333041}.trace text.key{font-weight:650;fill:#5039c6}
+.policy{padding:14px 24px;border-top:1px solid var(--rule);gap:8px}
+.policy .stamp{margin-right:8px}.hero button{background:white;color:#494751;border-color:#d9d8df}
+.hero button.on,.hero button:hover{color:#462cb4;background:#f1eeff;border-color:#8873e5}
+.hero button.on:before{content:"✓ ";font-weight:bold}
+.count{margin-left:auto;font-size:13px}.count b{font:600 16px var(--mono)}
+.split{gap:16px}.split .pad{padding:22px 25px}.split .eyebrow{margin-top:0}
+.flow,.receipt{background:#fafafd;border:1px solid #e8e7ee;border-radius:5px;margin:10px 0;padding:12px 14px}
+.flow p{margin:2px 0}.flow code,code{font:13px var(--mono)}
+.split>div:first-child .flow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.split>div:first-child .flow:before{content:"";height:8px;width:8px;border-radius:100%;background:#7263b7}.split>div:first-child .flow b{margin-right:auto}
+.note{background:#fff6e7;border-left:3px solid #bd7414;border-radius:2px;color:#73450d}
+.tag{border-radius:4px}.bar,.dot{border-radius:2px}.bar{height:6px}tr.chosen{background:#f5f3ff;box-shadow:inset 3px 0 var(--accent)}
+.stats b{font-family:var(--mono);font-weight:500}.stats button{min-width:0}.stats .pick{border-color:var(--c);background:var(--bg)}
+td,th{border-color:var(--rule)}th{background:#f7f7fa}.grid>*{min-width:0}
+main>p:last-child{font-size:12px;border-top:1px solid var(--rule);padding-top:15px}
+@media(max-width:900px){.instrument{grid-template-columns:1fr}.trace{border:0;border-top:1px solid var(--rule)}.copy,.split .pad{padding:18px}.hero .eyebrow{margin-bottom:8px}.policy{padding:12px}.count{margin:0}.tabs a{margin-left:0}.copy p{max-width:none}.hero{padding:0}}
+@media(max-width:600px){nav small{font-size:9px;letter-spacing:0}.tabs button,.tabs a{font-size:12px;padding:7px 5px}.actions button{font-size:12px;padding:7px 9px}.trace{padding:6px}nav{font-size:14px}.stats button{font-size:12px;padding:4px}.summary{padding:10px}.actions{gap:5px}.split{grid-template-columns:minmax(0,1fr)}.stamp{width:100%}h1{font-size:24px}input,select{max-width:100%}}

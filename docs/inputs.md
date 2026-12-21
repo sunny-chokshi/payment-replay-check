@@ -20,7 +20,9 @@ IDs use 1–80 ASCII letters, digits, underscores, dots, colons, vertical bars, 
 
 Groups use account and intent. Identical rows collapse. A changed action or target, inconsistent attempt or receipt shared across intents in an account takes priority as **Review**. Otherwise, zero distinct receipts gives **Unverified**, one gives **One receipt**, and more gives **Multiple**. The JSON export calls one receipt `Confirmed`. This confirms only that an ID appears. A second attempt without a receipt can still have taken effect.
 
-Export review includes filtered groups. Export case includes the full simulated record even when receipts are hidden. Export tests includes the saved scenario matrix. Reset restores demo data.
+The inbox shows Multiple IDs, Partial evidence, No receipt, Conflicts or One ID. Partial evidence means a single receipt ID is visible but another call lacks a receipt. Conflicts override the count. The trace shows input order, which may differ from chronological order.
+
+Export filtered includes the original filtered groups plus finding, sourceRows and reviewed. Hiding receipts in Signal does not alter this export. Export case includes the full simulated record even when receipts are hidden. Export tests includes the saved scenario matrix. Reset restores demo data.
 
 ## Payment CSV
 

@@ -77,3 +77,4 @@ assert.deepEqual(
     [300, 0, 0],
   ],
 );
+require("./tests/workspace.cjs");

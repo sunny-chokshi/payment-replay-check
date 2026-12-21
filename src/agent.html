@@ -1,24 +1,44 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Payment Replay Check • Agent audit</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Payment Replay Check · Workspace</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#172a3d;font:14px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{background:#122738;color:white}nav,main{max-width:1250px;margin:auto;padding:0 4%}nav,.row,.actions,.bar,.tabs{display:flex;align-items:center;gap:12px}nav{height:68px;font-size:17px;font-weight:650}nav svg{width:34px}nav small{margin-left:auto;color:#aae7d5;font-weight:500;font-size:13px}.row{justify-content:space-between;flex-wrap:wrap}main{padding-top:30px;padding-bottom:50px}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.35px}p,small{color:#54677b}button,input,select{font:inherit;background:white;border:1px solid #ccd7de;padding:9px 14px;color:inherit;border-radius:8px}button{cursor:pointer;font-weight:550}button:hover,tr[data-i]:hover{background:#e9f3f4}button:disabled{opacity:.4;cursor:auto}.primary{background:#076959;color:white;border-color:#076959}.primary:hover{background:#005145}.tabs{margin:20px 0;border-bottom:1px solid #d5dfe6}.tabs button{background:transparent;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 5px;margin-right:15px;color:#536576}.tabs .active{color:#006b59;border-color:#078875}.card,dialog{background:white;border:1px solid #dce4e9;box-shadow:0 2px 4px #253c4f06;border-radius:14px;overflow:hidden}.summary{padding:18px 22px;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stats button{text-align:left;padding:5px 10px;border:1px solid transparent;color:#465969}.stats b{display:block;font-size:28px;color:#15273a;letter-spacing:-.7px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:7px}.bar{gap:3px;margin:12px 0;height:10px;border-radius:6px;overflow:hidden}.bar div{background:var(--c);height:100%}.Match{--c:#0e987b;--bg:#e0f6ed;color:#006952}.Review{--c:#eca436;--bg:#fff1d8;color:#8a5000}.Unmatched{--c:#7084c4;--bg:#edf0ff;color:#425997}.Multiple{--c:#d35c66;--bg:#ffeaec;color:#a63045}.tag{font-size:12px;font-weight:600;padding:4px 9px;background:var(--bg);border-radius:6px;white-space:nowrap}.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(275px,1fr);align-items:start;gap:16px}.pad{padding:18px 20px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{font-size:13px;border-top:1px solid #e4ebee;padding:13px 14px}th{font-weight:550;color:#52687a;background:#f7f9fa;font-size:12px}tr[data-i]{cursor:pointer}tr.chosen{background:#eef8f6;box-shadow:inset 3px 0 #0a8674}code{font:13px ui-monospace,monospace}input{width:150px}input,select{padding:7px;font-size:13px}.receipt{background:#f5f8fa;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}.note{background:#fff6e4;color:#79501d;border-radius:8px;padding:12px;margin-top:14px;font-size:13px}.light{font-size:13px;color:#596c7c}.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:bold;color:#617589;text-transform:uppercase;margin-bottom:7px}.actions{flex-wrap:wrap;gap:8px}.actions button{font-size:13px}.link{border:0;background:transparent;color:#076959;padding:3px;font-size:13px}dialog{padding:22px;max-width:min(94vw,560px);overflow:auto}dialog::backdrop{background:#13273966}dialog p,dialog label{display:block;margin:14px 0}dialog input{width:100%;margin-top:6px}#msg{color:#ad3446}.page button{padding:4px 10px}#detail p{margin:10px 0}#detail{max-height:680px;overflow:auto}.stat{font-size:26px;font-weight:650}
 @media(max-width:940px){.grid{grid-template-columns:1fr}.grid aside{grid-row:1}#detail{max-height:260px}.stats{grid-template-columns:1fr 1fr}nav{font-size:14px}.pad{padding:13px}h1{font-size:26px}.actions{margin-top:6px}nav small{font-size:11px}}
 a{color:#08695c;text-decoration:none;font-weight:600}.Confirmed{--c:#10876c;--bg:#daf4ec;color:#036150}.Unverified{--c:#7084c4;--bg:#edf0ff;color:#425997}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hero{padding:24px;background:#142e40;color:white;border-radius:14px;margin-bottom:18px}.hero p{color:#c0d7df;max-width:700px}.hero .eyebrow{color:#7ddcc6}.hero .stat{color:#8af1d7;font-size:38px}.hero button{background:#ffffff18;color:white;border-color:#ffffff40}.hero button:hover,.hero button.on{background:#baf4e4;color:#163c36}.flow{padding:16px;border-left:3px solid #92c8c1;background:#f1f7f7;border-radius:6px;margin:14px 0}.flow b{display:block}.eyebrow{margin-top:6px}.pad p{margin:10px 0}h2{overflow-wrap:anywhere}code{overflow-wrap:anywhere}td{white-space:normal}#bench td{white-space:nowrap}#list tr.chosen td:first-child{color:#007361}#grid{grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr)}.stats .pick{border-color:var(--c);background:var(--bg)}.tabs{flex-wrap:wrap}.tabs button{margin-right:0}.tabs a{margin-left:auto}select{max-width:100%}
 @media(max-width:900px){.split,#grid{grid-template-columns:1fr}.tabs a{margin-left:0}.hero{padding:14px}nav{font-size:13px}#detail{max-height:360px}}
+@STYLE@
+@INBOX@
 </style>
-<header><nav><svg viewBox="0 0 36 36" fill="none" stroke="#73e0be" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14a13 13 0 1 1 1 11M5 6v9h9"/><path d="m13 20 4 4 8-10" stroke="white"/></svg>Payment Replay Check<small>● &nbsp; Local only &nbsp; / &nbsp; Read-only</small></nav></header>
+
+<body>
+<header class="top"><div class="word"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><path fill="#244de2" d="M3 5 18 1l15 5-15 6L3 7zm0 7 15 5 15-6v7l-15 6L3 19zm0 11 15 6 8-3v6l-8 3-15-6z"/></svg>Payment Replay Check</div>
+<div class="topEnd"><span class="offline">Offline</span><span>Fictional data only</span></div></header>
+<div class="shell">
+<aside class="rail"><div class="cap">Workspace</div>
+<div id="modes"></div><div id="filters"></div>
+<div class="bottom"><span class="cap">Local session</span><p>No network calls. Marks clear on reset or reload.</p></div></aside>
 <main>
-<div class="row"><div><h1>Agent action review</h1><p>Compare agent replies with provider receipts. Fictional data only.</p></div><div class="actions"><button id="reset">Reset demo</button><button id="load">Import JSON</button><button class="primary" id="export">↓ Export review</button></div></div>
-<div class="tabs"><button id="lab">Booking replay</button><button id="queue">Audit 1,000 intents</button><button id="compare">39 retry scenarios</button><a href="payment.html">Payment mode ↗</a></div>
-<section id="sim"></section>
-<section id="batch" hidden>
-<div class="card summary" id="summary"></div>
-<div class="grid" id="grid"><div class="card"><div class="row pad"><h2 id="total"></h2><div class="actions"><select id="kind" aria-label="Action"><option value="">All actions</option><option value="charge">Charges</option><option value="book">Bookings</option><option value="email">Emails</option></select><input id="q" aria-label="Search logs" placeholder="Search IDs"></div></div><div class="scroll"><table><thead><tr><th>Intent ID</th><th>Action</th><th>Evidence</th><th>Finding</th></tr></thead><tbody id="list"></tbody></table></div><div class="row page pad"><small id="range"></small><div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div></div></div><aside id="detail" class="card pad"></aside></div></section>
-<section id="bench" hidden></section>
-<p style="margin:18px 0">Local simulation only. A receipt is a supplied record, never proof of final settlement or delivery. No action here triggers a retry.</p></main>
+<div id="bar" class="spread"><div><h1 id="title">Intent inbox</h1><p id="meta"></p></div>
+<div class="actions"><button id="reset">Reset demo</button><button id="load">Import JSON</button><button class="primary" id="export">↓ Export review</button></div></div>
+<section id="inbox">
+<div class="listPane"><div class="find"><input type="search" aria-label="Search records" placeholder="Search calls, IDs or targets" id="search">
+<div class="spread"><select id="kind" aria-label="Filter action"><option value="">All actions</option><option value="charge">Charges</option><option value="book">Bookings</option><option value="email">Emails</option></select>
+<select id="set" aria-label="Data source"><option value="0">Demo · 1,000</option><option value="1">Booking example</option></select></div></div>
+<div id="list"></div><div class="spread pager"><small id="range"></small><div class="actions"><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div></div></div>
+<article id="inspection"></article>
+</section>
+<section id="sim" hidden></section><section id="bench" hidden></section>
+<div id="payments" hidden></div>
+</main></div>
+<template id="payment-ui">@PAYVIEW@</template>
 <dialog id="modal"><div class="row"><h2>Review fictional traces</h2><button id="close">Close</button></div><p>Use anonymized test IDs only. Do not include credentials or real customer data. Select a JSON array with up to 20,000 events, 6 MB maximum.</p><button id="sample" class="link">↓ Download example JSON</button><p>Use a stable intent per action, a unique attempt ID for each call, a target fingerprint and the receipt from the provider ledger. Leave receipt empty when unavailable. Scope account and receipt IDs to the provider. Never treat a tool call ID as a receipt.</p><input id="file" type="file" accept=".json"><p role="alert" id="msg"></p><button class="primary" id="go">Check trace</button></dialog>
 <script>
 
 @CODE@
 const {events,matrix}=@DATA@
+const pilots=@PILOTS@
 @UI@
+;(()=>{
+const host=document.getElementById("payments").attachShadow({mode:"open"})
+host.append(document.getElementById("payment-ui").content.cloneNode(true))
+@PAYLOGIC@
+})()
 </script></html>
