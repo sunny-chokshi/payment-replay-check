@@ -1,0 +1,899 @@
+[
+  {
+    "fault": "after_commit",
+    "key": "fresh",
+    "retry": true,
+    "result": "seat-2",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-2"
+      }
+    ],
+    "effects": 2,
+    "tool": "LangGraph",
+    "mode": "Retry"
+  },
+  {
+    "fault": "after_commit",
+    "key": "fresh",
+    "retry": false,
+    "result": "",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "No retry"
+  },
+  {
+    "fault": "after_commit",
+    "key": "stable",
+    "retry": true,
+    "result": "seat-1",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "Retry"
+  },
+  {
+    "fault": "after_commit",
+    "key": "stable",
+    "retry": false,
+    "result": "",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "No retry"
+  },
+  {
+    "fault": "before_commit",
+    "key": "fresh",
+    "retry": true,
+    "result": "seat-1",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "Retry"
+  },
+  {
+    "fault": "before_commit",
+    "key": "fresh",
+    "retry": false,
+    "result": "",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      }
+    ],
+    "effects": 0,
+    "tool": "LangGraph",
+    "mode": "No retry"
+  },
+  {
+    "fault": "before_commit",
+    "key": "stable",
+    "retry": true,
+    "result": "seat-1",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "Retry"
+  },
+  {
+    "fault": "before_commit",
+    "key": "stable",
+    "retry": false,
+    "result": "",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      }
+    ],
+    "effects": 0,
+    "tool": "LangGraph",
+    "mode": "No retry"
+  },
+  {
+    "fault": "no_fault",
+    "key": "fresh",
+    "retry": true,
+    "result": "seat-1",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "Retry"
+  },
+  {
+    "fault": "no_fault",
+    "key": "fresh",
+    "retry": false,
+    "result": "seat-1",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "No retry"
+  },
+  {
+    "fault": "no_fault",
+    "key": "stable",
+    "retry": true,
+    "result": "seat-1",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "Retry"
+  },
+  {
+    "fault": "no_fault",
+    "key": "stable",
+    "retry": false,
+    "result": "seat-1",
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "action": "book",
+        "target": "slot-9",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "effects": 1,
+    "tool": "LangGraph",
+    "mode": "No retry"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "stable",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "fresh",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "ignored",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "stable",
+    "fault": "before_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "fresh",
+    "fault": "before_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "ignored",
+    "fault": "before_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "stable",
+    "fault": "after_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-2"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "fresh",
+    "fault": "after_commit",
+    "effects": 2,
+    "result": "seat-2"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-2"
+      }
+    ],
+    "tool": "Tenacity",
+    "mode": "Retry",
+    "key": "ignored",
+    "fault": "after_commit",
+    "effects": 2,
+    "result": "seat-2"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "stable",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "fresh",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "ignored",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "stable",
+    "fault": "before_commit",
+    "effects": 0,
+    "result": null
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "fresh",
+    "fault": "before_commit",
+    "effects": 0,
+    "result": null
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "ignored",
+    "fault": "before_commit",
+    "effects": 0,
+    "result": null
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "stable",
+    "fault": "after_commit",
+    "effects": 1,
+    "result": null
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "fresh",
+    "fault": "after_commit",
+    "effects": 1,
+    "result": null
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "Default methods",
+    "key": "ignored",
+    "fault": "after_commit",
+    "effects": 1,
+    "result": null
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "stable",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "fresh",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "ignored",
+    "fault": "no_fault",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "stable",
+    "fault": "before_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "fresh",
+    "fault": "before_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": ""
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "ignored",
+    "fault": "before_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-1"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "stable",
+    "fault": "after_commit",
+    "effects": 1,
+    "result": "seat-1"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-2"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "fresh",
+    "fault": "after_commit",
+    "effects": 2,
+    "result": "seat-2"
+  },
+  {
+    "events": [
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-1",
+        "outcome": "timeout",
+        "receipt": "seat-1"
+      },
+      {
+        "account": "sandbox",
+        "intent": "book-1",
+        "target": "slot-9",
+        "action": "book",
+        "attempt": "call-2",
+        "outcome": "ok",
+        "receipt": "seat-2"
+      }
+    ],
+    "tool": "urllib3",
+    "mode": "POST retry",
+    "key": "ignored",
+    "fault": "after_commit",
+    "effects": 2,
+    "result": "seat-2"
+  }
+]
