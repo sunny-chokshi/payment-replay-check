@@ -38,3 +38,35 @@ hiddenReceipts=true;assert.equal(viewed().rows.length,2)
 `)
 assert.equal(payment.getElementById('label').textContent,'300 orders')
 console.log('Workspace startup, four routes, payment mount, scenario labels, search, accounts, masking and review marks passed')
+
+// Exercise the standalone payment viewer with single-row imports.
+const standalone=fs.readFileSync(__dirname+'/../payment.html','utf8')
+const paymentDoc=scope(standalone)
+const paymentCtx=vm.createContext({document:paymentDoc,assert})
+vm.runInContext(standalone.split('<script>')[1].split('</script>')[0],paymentCtx)
+vm.runInContext(`
+const order={order:"one",account:"cafe",amount:1800,currency:"USD"}
+const receipt={...order,id:"ticket",status:"paid"}
+batch({orders:[order],payments:[receipt]})
+assert.match($("meta").textContent,/1 order +\\/ +1 payment row$/)
+assert.equal($("pages").textContent,"No order exceptions. Select All to see matched orders.")
+$("filter").value="All"
+refresh()
+assert.equal($("label").textContent,"1 order")
+$("search").value="absent"
+refresh()
+assert.equal($("pages").textContent,"No results. Try a different search.")
+view("lost")
+assert.equal($("pages").textContent,"No unlinked payments.")
+const other={...receipt,order:"elsewhere",id:"different"}
+batch({orders:[order],payments:[receipt,other]})
+assert.equal($("pages").textContent,"No order exceptions. Check Unlinked payments.")
+view("lost")
+assert.equal($("label").textContent,"1 row")
+batch({orders:[order],payments:[other]})
+assert.match($("summary").innerHTML,/1 order needs attention. 1 payment row could/)
+$("filter").value="Match"
+refresh()
+assert.equal($("pages").textContent,"No orders match this filter.")
+`,paymentCtx)
+console.log("Payment counts, unmatched filters and empty states passed")

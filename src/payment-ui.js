@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id),
   fmt = (n) => n.toLocaleString("en-US"),
+  countLabel = (n, unit) => fmt(n) + " " + unit + (n === 1 ? "" : "s"),
   money = (r) =>
     r.currency +
     " " +
@@ -16,10 +17,9 @@ function batch(d) {
   $("meta").textContent =
     (d === fixture ? "Fictional demo" : "Imported sample") +
     "  /  " +
-    fmt(all.length) +
-    " orders  /  " +
-    fmt(d.payments.length) +
-    " payment rows";
+    countLabel(all.length, "order") +
+    "  /  " +
+    countLabel(d.payments.length, "payment row");
   view("tab");
 }
 function view(id) {
@@ -35,6 +35,7 @@ function view(id) {
   $("bench").hidden = id !== "compare";
   $("export").disabled = id === "compare";
   const nums = states.map((s) => all.filter((r) => r.status === s).length);
+  const flagged = all.length - nums[0];
   $("summary").innerHTML =
     '<div class="stats">' +
     states
@@ -58,10 +59,10 @@ function view(id) {
       )
       .join("") +
     '</div><div class="light">' +
-    fmt(all.length - nums[0]) +
-    " orders need attention. " +
-    fmt(orphan.length) +
-    " payment rows could not be linked to an order. An unmatched order may still have been paid. Account conflicts go to Review even if multiple IDs exist.</div>";
+    countLabel(flagged, "order") +
+    (flagged === 1 ? " needs attention. " : " need attention. ") +
+    countLabel(orphan.length, "payment row") +
+    " could not be linked to an order. An unmatched order may still have been paid. Account conflicts go to Review even if multiple IDs exist.</div>";
   document.querySelectorAll("[data-filter]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -89,6 +90,15 @@ function refresh() {
   page = 0;
   draw();
 }
+function emptyMessage(lost) {
+  if ($("search").value.trim()) return "No results. Try a different search.";
+  if (lost) return "No unlinked payments.";
+  if (!all.length) return "No orders in this sample.";
+  if ($("filter").value !== "Exceptions") return "No orders match this filter.";
+  return orphan.length
+    ? "No order exceptions. Check Unlinked payments."
+    : "No order exceptions. Select All to see matched orders.";
+}
 function draw() {
   const lost = mode === "lost",
     start = page * 8;
@@ -96,7 +106,7 @@ function draw() {
     "<tr><th>" +
     (lost ? "Payment" : "Order") +
     "</th><th>Amount</th><th>Status</th><th>Reason</th></tr>";
-  $("label").textContent = fmt(shown.length) + (lost ? " rows" : " orders");
+  $("label").textContent = countLabel(shown.length, lost ? "row" : "order");
   $("body").innerHTML = shown
     .slice(start, start + 8)
     .map(
@@ -123,7 +133,7 @@ function draw() {
       Math.min(start + 8, shown.length) +
       " of " +
       fmt(shown.length)
-    : "No results. Try a different search.";
+    : emptyMessage(lost);
   $("prev").disabled = !page;
   $("next").disabled = start + 8 >= shown.length;
   document
