@@ -1,0 +1,27 @@
+name: Report a bug
+description: Show how to reproduce a problem with fictional records.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Use only fictional records. Omit keys, provider exports, customer data and private logs.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or Node version and project revision
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a built-in example or a minimal fictional input.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened instead?
+      description: Include the finding, or the JSON counts and exit code for CLI runs.
+    validations:
+      required: true

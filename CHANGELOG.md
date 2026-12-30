@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+- Run synthetic JSON and CSV checks in a pipeline with `node cli.cjs`. Output contains counts only.
+- Open the hosted viewer from the README and return to GitHub from the viewer.
+- Added screenshots, issue forms, citation metadata and automated tests on Node 22, 24 and 26.
+
 ## 0.2.0
 
 Download **payment-replay-check-0.2.0-demo.zip**, extract it, and open **index.html** in your browser. No installation or account required.

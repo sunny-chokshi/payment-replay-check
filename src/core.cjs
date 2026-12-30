@@ -66,4 +66,64 @@ function check(orders, payments) {
     );
   });
 }
-if (typeof module !== "undefined") module.exports = { check };
+
+const cols = ["order", "amount", "currency", "account"],
+  pc = cols.concat("id", "status");
+
+function unlinked(orders, payments) {
+  const keys = new Set(orders.map((x) => x.order));
+  return payments
+    .map((p, i) => ({
+      ...p,
+      line: i + 2,
+      status: "Review",
+      reason: p.order ? "Unknown order" : "Missing order ID",
+      raw: [{ ...p, row: i + 2 }],
+    }))
+    .filter((p) => !keys.has(p.order));
+}
+
+function parseCSV(text, id) {
+  const keys = id === "orders" ? cols : pc;
+  const seen = new Set();
+  const lines = text
+    .replace(/^\uFEFF/, "")
+    .replace(/[\r\n]+$/, "")
+    .split(/\r?\n/);
+  const parts = (l) => l.split(",").map((x) => x.replace(/^"([^"]*)"$/, "$1"));
+  if (
+    parts(lines.shift()).join(",") !== keys.join(",") ||
+    !lines.length ||
+    lines.length > 10000
+  )
+    throw Error(
+      "Check " +
+        id +
+        " headings and row count (1–10,000). Use the sample layout.",
+    );
+  return lines.map((l, i) => {
+    const v = parts(l),
+      r = Object.fromEntries(keys.map((k, j) => [k, v[j]]));
+    const valid = (x) => !!x && /^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,69}$/.test(x);
+    if (
+      v.length !== keys.length ||
+      !(valid(r.order) || (id === "payments" && r.order === "")) ||
+      !valid(r.account) ||
+      !["USD", "EUR"].includes(r.currency) ||
+      !/^[1-9]\d{0,11}$/.test(r.amount) ||
+      (id === "payments" &&
+        (!valid(r.id) || !["paid", "pending", "refunded"].includes(r.status)))
+    )
+      throw Error(
+        "Invalid " + id + " row " + (i + 2) + ". Check the sample format.",
+      );
+    if (id === "orders") {
+      if (seen.has(r.order))
+        throw Error("Repeated order reference. Resolve before importing.");
+      seen.add(r.order);
+    }
+    r.amount = Number(r.amount);
+    return r;
+  });
+}
+if (typeof module !== "undefined") module.exports = { check, unlinked, parseCSV };

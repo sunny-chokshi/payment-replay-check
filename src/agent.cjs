@@ -76,4 +76,8 @@ function audit(events) {
     };
   });
 }
-if (typeof module !== "undefined") module.exports = { audit };
+
+function incomplete(r) {
+  return r.status === "Confirmed" && r.rows.some(e => !e.receipt);
+}
+if (typeof module !== "undefined") module.exports = { audit, incomplete };

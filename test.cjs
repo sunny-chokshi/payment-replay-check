@@ -59,7 +59,18 @@ for (const [name, html] of Object.entries(pages())) {
   new (require("node:vm").Script)(
     html.split("<script>")[1].split("</script>")[0],
   );
-  assert.doesNotMatch(html, /https?:\/\/|@[A-Z]+@/);
+  // Only an explicit user click may leave the offline workspace.
+  const repo = 'https://github.com/sunny-chokshi/payment-replay-check';
+  const links = html.match(/<a [^>]*href="https?:[^"]*"[^>]*>/g) || [];
+  assert.equal(links.length, name === "index.html" ? 1 : 0);
+  if (links.length) {
+    assert.ok(links[0].includes('href="' + repo + '"'));
+    assert.ok(links[0].includes('rel="noopener noreferrer"'));
+    assert.ok(links[0].includes('target="_blank"'));
+    assert.ok(html.includes(links[0] + 'Star on GitHub ↗</a>'));
+  }
+  assert.match(html, /connect-src 'none'/);
+  assert.doesNotMatch(html.replace('href="' + repo + '"', ''), /https?:\/\/|@[A-Z]+@/);
 }
 console.log(
   "1000 orders, 1000 intents, 39 recorded scenarios, examples and page builds passed",
@@ -78,3 +89,4 @@ assert.deepEqual(
   ],
 );
 require("./tests/workspace.cjs");
+require("./tests/cli.cjs");

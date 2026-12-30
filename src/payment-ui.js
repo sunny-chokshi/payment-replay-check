@@ -12,16 +12,7 @@ const states = ["Match", "Review", "Unmatched", "Multiple"];
 function batch(d) {
   data = d;
   all = check(d.orders, d.payments);
-  let keys = new Set(d.orders.map((x) => x.order));
-  orphan = d.payments
-    .map((p, i) => ({
-      ...p,
-      line: i + 2,
-      status: "Review",
-      reason: p.order ? "Unknown order" : "Missing order ID",
-      raw: [{ ...p, row: i + 2 }],
-    }))
-    .filter((p) => !keys.has(p.order));
+  orphan = unlinked(d.orders, d.payments);
   $("meta").textContent =
     (d === fixture ? "Fictional demo" : "Imported sample") +
     "  /  " +
@@ -236,8 +227,6 @@ $("load").onclick = () => {
   $("modal").showModal();
 };
 $("close").onclick = () => $("modal").close();
-const cols = ["order", "amount", "currency", "account"],
-  pc = cols.concat("id", "status");
 function save(file, keys, records) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
@@ -274,55 +263,16 @@ $("export").onclick = () =>
             payment_rows: r.raw.map((p) => p.row).join("|"),
           })),
       );
-async function read(id, keys) {
+async function read(id) {
   const f = $(id).files[0];
   if (!f || f.size > 5000000)
     throw Error("Choose both CSV files under 5 MB each.");
-  let lines = (await f.text())
-    .replace(/^\uFEFF/, "")
-    .replace(/[\r\n]+$/, "")
-    .split(/\r?\n/);
-  const parts = (l) => l.split(",").map((x) => x.replace(/^"([^"]*)"$/, "$1"));
-  if (
-    parts(lines.shift()).join(",") !== keys.join(",") ||
-    !lines.length ||
-    lines.length > 10000
-  )
-    throw Error(
-      "Check " +
-        id +
-        " headings and row count (1–10,000). Use the sample layout.",
-    );
-  return lines.map((l, i) => {
-    const v = parts(l),
-      r = Object.fromEntries(keys.map((k, j) => [k, v[j]]));
-    const valid = (x) => !!x && /^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,69}$/.test(x);
-    if (
-      v.length !== keys.length ||
-      !(valid(r.order) || (id === "payments" && r.order === "")) ||
-      !valid(r.account) ||
-      !["USD", "EUR"].includes(r.currency) ||
-      !/^[1-9]\d{0,11}$/.test(r.amount) ||
-      (id === "payments" &&
-        (!valid(r.id) || !["paid", "pending", "refunded"].includes(r.status)))
-    )
-      throw Error(
-        "Invalid " + id + " row " + (i + 2) + ". Check the sample format.",
-      );
-    r.amount = Number(r.amount);
-    return r;
-  });
+  return parseCSV(await f.text(), id);
 }
 $("run").onclick = async () => {
   try {
-    const orders = await read("orders", cols),
-      payments = await read("payments", pc);
-    const seen = new Set();
-    for (let o of orders) {
-      if (seen.has(o.order))
-        throw Error("Repeated order reference. Resolve before importing.");
-      seen.add(o.order);
-    }
+    const orders = await read("orders"),
+      payments = await read("payments");
     batch({ orders, payments });
     $("modal").close();
   } catch (e) {

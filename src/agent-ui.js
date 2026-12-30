@@ -61,9 +61,6 @@ function explain(r) {
     "</div>"
   );
 }
-function incomplete(r) {
-  return r.status === "Confirmed" && r.rows.some(e => !e.receipt);
-}
 function trace(m, r) {
   const branches = r.rows.map((e, i) => {
     const y = r.rows.length === 1 ? 88 : 49 + i * 78;

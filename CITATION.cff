@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Payment Replay Check in research, please cite this software and identify the release or commit you used."
+type: software
+title: Payment Replay Check
+authors:
+  - family-names: Chokshi
+    given-names: Sunny
+    orcid: "https://orcid.org/0009-0003-4738-7759"
+repository-code: "https://github.com/sunny-chokshi/payment-replay-check"
+url: "https://sunny-chokshi.github.io/payment-replay-check/"
+license: MIT

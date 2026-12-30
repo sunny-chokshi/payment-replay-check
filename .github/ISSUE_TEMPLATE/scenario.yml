@@ -1,0 +1,26 @@
+name: Suggest a replay scenario
+description: Describe a retry or reconciliation case that the examples miss.
+title: "[Scenario] "
+body:
+  - type: markdown
+    attributes:
+      value: Use invented IDs and amounts. Never share customer records, logs or credentials.
+  - type: textarea
+    id: sequence
+    attributes:
+      label: What happened on each attempt?
+      description: Describe what the agent saw and which fictional receipts the service recorded.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should the viewer flag and why?
+      description: Which missing or conflicting record would change your conclusion?
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would this help you?
+      description: Optionally describe your current test or review process.
